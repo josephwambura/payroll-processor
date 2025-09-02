@@ -7,12 +7,9 @@ using PayrollProcessor.Infrastructure.Seeding.Features.Generators;
 
 namespace PayrollProcessor.Infrastructure.Seeding.Features.Employees;
 
-public class DomainSeed
+public class DomainSeed(EmployeeSeed employeeSeed)
 {
-    private readonly EmployeeSeed employeeSeed;
-
-    public DomainSeed(EmployeeSeed employeeSeed) =>
-        this.employeeSeed = employeeSeed;
+    private readonly EmployeeSeed employeeSeed = employeeSeed;
 
     public IEnumerable<EmployeeDetail> BuildAll(int employeesCount, int payrollsMaxCount) =>
         employeeSeed.BuildMany(employeesCount, payrollsMaxCount);

@@ -18,10 +18,10 @@ public class EmployeeSeed
     {
         faker = new Faker();
 
-        string[] statusNames = new[] { EmployeeStatus.Enabled.CodeName, EmployeeStatus.Disabled.CodeName };
-        float[] statusWeights = new[] { .98f, .02f };
+        string[] statusNames = [EmployeeStatus.Enabled.CodeName, EmployeeStatus.Disabled.CodeName];
+        float[] statusWeights = [.98f, .02f];
 
-        employeeGenerator = new DomainFaker<EmployeeDetail>(faker => new EmployeeDetail(Guid.NewGuid()))
+        employeeGenerator = new DomainFaker<EmployeeDetail>(faker => new EmployeeDetail(Guid.CreateVersion7()))
             .RuleFor(e => e.Department, f => f.PickRandom(EmployeeDepartment.All.Select(s => s.CodeName).ToList()))
             .RuleFor(e => e.FirstName, f => f.Name.FirstName())
             .RuleFor(e => e.LastName, f => f.Name.LastName())
@@ -31,7 +31,7 @@ public class EmployeeSeed
             .RuleFor(e => e.Status, f => f.Random.WeightedRandom(statusNames, statusWeights))
             .RuleFor(e => e.Email, (f, e) => f.Internet.Email(e.FirstName, e.LastName));
 
-        employeePayrollGenerator = new DomainFaker<EmployeePayroll>(faker => new EmployeePayroll(Guid.NewGuid()))
+        employeePayrollGenerator = new DomainFaker<EmployeePayroll>(faker => new EmployeePayroll(Guid.CreateVersion7()))
             .RuleFor(e => e.CheckDate, f => f.Date.Past())
             .RuleFor(e => e.GrossPayroll, f => f.Finance.Amount(300, 2_500))
             .RuleFor(e => e.PayrollPeriod, (f, e) => (ISOWeek.GetWeekOfYear(e.CheckDate.DateTime) / 2).ToString().PadLeft(2, '0'));

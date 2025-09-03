@@ -51,7 +51,7 @@ public class EmployeeCreate : EndpointBaseAsync
             });
 
         return dispatcher
-            .Dispatch(command)
+            .Dispatch(command, token)
             .Match<Employee, ActionResult<Employee>>(
                 employee => employee,
                 ex => new APIErrorResult(ex.Message));

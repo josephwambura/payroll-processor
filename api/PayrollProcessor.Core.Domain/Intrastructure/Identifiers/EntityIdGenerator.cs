@@ -9,5 +9,5 @@ public interface IEntityIdGenerator
 
 public class EntityIdGenerator : IEntityIdGenerator
 {
-    public Guid Generate() => Guid.NewGuid();
+    public Guid Generate() => Guid.CreateVersion7();
 }

@@ -12,7 +12,7 @@ public class APIErrorResult : JsonResult
             ? "Internal Server Error"
             : errorMessage;
 
-        Value = new { Id = Guid.NewGuid(), Message = message };
+        Value = new { Id = Guid.CreateVersion7(), Message = message };
 
         StatusCode = 500;
     }

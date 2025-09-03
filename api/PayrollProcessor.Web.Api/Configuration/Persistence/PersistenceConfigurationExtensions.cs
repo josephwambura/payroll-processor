@@ -14,8 +14,8 @@ public static class PersistenceConfigurationExtensions
     public static IServiceCollection AddCosmosClient(this IServiceCollection services, IConfiguration configuration) =>
         services.AddSingleton(ctx =>
         {
-            string serviceEndpoint = configuration.GetValue<string>("CosmosDb:ServiceEndpoint");
-            string authKey = configuration.GetValue<string>("CosmosDb:AuthKey");
+            string? serviceEndpoint = configuration.GetValue<string>("CosmosDb:ServiceEndpoint");
+            string? authKey = configuration.GetValue<string>("CosmosDb:AuthKey");
 
             return new CosmosClient(serviceEndpoint, authKey, new CosmosClientOptions
             {
@@ -32,7 +32,7 @@ public static class PersistenceConfigurationExtensions
     {
         services.AddSingleton<IQueueClientFactory>(ctx =>
         {
-            string connectionString = configuration.GetValue<string>("AzureStorageQueue:ConnectionString");
+            string? connectionString = configuration.GetValue<string>("AzureStorageQueue:ConnectionString");
 
             return new QueueClientFactory(connectionString);
         });

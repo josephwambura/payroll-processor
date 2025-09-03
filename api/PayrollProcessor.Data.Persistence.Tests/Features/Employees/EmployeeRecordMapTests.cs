@@ -22,7 +22,7 @@ public class EmployeeRecordMapTests
         employeePayrolls = fixture
             .Build<EmployeePayrollRecord>()
             .With(epr => epr.PartitionKey, employeeRecord.Id.ToString())
-            .With(epr => epr.PartitionKey, Guid.NewGuid().ToString())
+            .With(epr => epr.PartitionKey, Guid.CreateVersion7().ToString())
             .CreateMany();
     }
 

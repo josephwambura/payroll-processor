@@ -2,11 +2,9 @@ using System;
 
 namespace PayrollProcessor.Core.Domain.Features.Departments;
 
-public class DepartmentEmployee
+public class DepartmentEmployee(Guid id)
 {
-    public DepartmentEmployee(Guid id) => Id = id;
-
-    public Guid Id { get; }
+    public Guid Id { get; } = id;
     public Guid EmployeeId { get; set; }
     public string Department { get; set; } = "";
     public string FirstName { get; set; } = "";

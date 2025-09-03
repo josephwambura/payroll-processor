@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/SolutionItems/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/Src/">
+    <Project Path="PayrollProcessor.Core.Domain/PayrollProcessor.Core.Domain.csproj" />
+    <Project Path="PayrollProcessor.Data.Persistence/PayrollProcessor.Data.Persistence.csproj" />
+    <Project Path="PayrollProcessor.Functions.Api/PayrollProcessor.Functions.Api.csproj" />
+    <Project Path="PayrollProcessor.Infrastructure.Seeding/PayrollProcessor.Infrastructure.Seeding.csproj" />
+    <Project Path="PayrollProcessor.Web.Api/PayrollProcessor.Web.Api.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="PayrollProcessor.Core.Domain.Tests/PayrollProcessor.Core.Domain.Tests.csproj" />
+    <Project Path="PayrollProcessor.Data.Persistence.Tests/PayrollProcessor.Data.Persistence.Tests.csproj" />
+    <Project Path="PayrollProcessor.Functions.Api.Tests/PayrollProcessor.Functions.Api.Tests.csproj" />
+    <Project Path="PayrollProcessor.Tests/PayrollProcessor.Tests.csproj" />
+    <Project Path="PayrollProcessor.Web.Api.Tests/PayrollProcessor.Web.Api.Tests.csproj" />
+  </Folder>
+</Solution>

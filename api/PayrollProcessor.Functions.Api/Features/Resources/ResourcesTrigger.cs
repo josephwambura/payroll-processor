@@ -92,14 +92,14 @@ public class ResourcesTrigger
         foreach (var employee in domainSeed.BuildAll(employeesCount, payrollsMaxCount))
         {
             var employeeRecord = EmployeeRecord.Map.From(employee);
-            var departmentEmployeeRecord = DepartmentEmployeeRecord.Map.CreateNewFrom(employee, Guid.NewGuid());
+            var departmentEmployeeRecord = DepartmentEmployeeRecord.Map.CreateNewFrom(employee, Guid.CreateVersion7());
 
             await employeesContainer.CreateItemAsync(employeeRecord);
             await departmentsContainer.CreateItemAsync(departmentEmployeeRecord);
 
             foreach (var payroll in employee.Payrolls)
             {
-                var departmentPayrollRecord = DepartmentPayrollRecord.Map.CreateNewFrom(employee, Guid.NewGuid(), payroll);
+                var departmentPayrollRecord = DepartmentPayrollRecord.Map.CreateNewFrom(employee, Guid.CreateVersion7(), payroll);
                 var employeePayrollRecord = EmployeePayrollRecord.Map.From(payroll);
 
                 await departmentsContainer.CreateItemAsync(departmentPayrollRecord);

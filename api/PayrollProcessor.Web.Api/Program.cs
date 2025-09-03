@@ -17,11 +17,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 JsonConvert.DefaultSettings = () => DefaultJsonSerializerSettings.JsonSerializerSettings;
 
-string clientDomains = builder.Configuration["CORS:client:domains"];
+string? clientDomains = builder.Configuration["CORS:client:domains"];
 builder.Services.AddCors(options =>
     options.AddPolicy("CorsPolicy",
         cpb => cpb
-            .WithOrigins(clientDomains.Split(';'))
+            .WithOrigins(clientDomains?.Split(';'))
             .AllowAnyMethod()
             .AllowAnyHeader()
             .AllowCredentials()));
